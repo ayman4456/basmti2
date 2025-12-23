@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج خصوصيتي أمان - مدرسة متوسطة رضوى بنت كعب الرومي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0056b3; /* لون أزرق رئيسي */
+            --secondary-color: #6c757d; /* لون ثانوي رمادي */
+            --accent-color: #28a745; /* لون أخضر للتأكيد */
+            --warning-color: #dc3545; /* لون أحمر للتحذير */
+            --light-bg: #f8f9fa; /* خلفية فاتحة */
+            --dark-text: #343a40; /* نص غامق */
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* تنسيق الهيدر */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        header p.Ministry {
+            font-size: 1.1em;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        header h1.school-name {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        header h2.program-title {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin: 20px 0 10px;
+            font-weight: 900;
+        }
+
+        header .slogan {
+            font-size: 1.3em;
+            color: var(--accent-color);
+            font-weight: bold;
+            background-color: #e9f7ef;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        header .author {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* تنسيق الأقسام الرئيسية */
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            border-right: 5px solid var(--primary-color);
+            padding-right: 15px;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        h3 .icon {
+            margin-left: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-right: 20px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* مربعات مميزة (أنشطة، قصص، تحذيرات) */
+        .box {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .activity-box {
+            background-color: #e2e6ea;
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .story-box {
+            background-color: #fff3cd;
+            border-right: 5px solid #ffc107;
+        }
+
+        .warning-box {
+            background-color: #f8d7da;
+            border-right: 5px solid var(--warning-color);
+            color: #721c24;
+            font-weight: bold;
+        }
+
+        .warning-box.red-flag {
+            font-size: 1.2em;
+            text-align: center;
+            border: 2px solid var(--warning-color);
+            background-color: #fff;
+            color: var(--warning-color);
+        }
+
+        /* قوائم مخصصة */
+        .check-list li::before {
+            content: "✅";
+            margin-left: 10px;
+            color: var(--accent-color);
+        }
+
+        .cross-list li::before {
+            content: "❌";
+            margin-left: 10px;
+            color: var(--warning-color);
+        }
+        
+        .numbered-list {
+            list-style-type: decimal;
+            padding-right: 40px;
+        }
+        .numbered-list li {
+             margin-bottom: 10px;
+        }
+        .numbered-list li::before {
+            content: none;
+        }
+
+
+        /* تنسيق الملصقات */
+        .poster-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .poster {
+            flex: 1 1 300px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 3px solid;
+        }
+
+        .poster.blue {
+            background-color: #e7f1ff;
+            border-color: var(--primary-color);
+        }
+        
+        .poster.red {
+            background-color: #ffeef0;
+            border-color: var(--warning-color);
+        }
+
+        .poster h4 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #000;
+        }
+        
+        .poster-footer {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* تنسيق الاستبيان */
+        .survey-item {
+            background: var(--light-bg);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .survey-item .checkbox-placeholder {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 4px;
+            margin-left: 15px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* تنسيق الرسالة المهمة */
+        .important-message {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--warning-color);
+            padding: 30px;
+            border-top: 2px dashed var(--secondary-color);
+            border-bottom: 2px dashed var(--secondary-color);
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            header h2.program-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <p class="Ministry">الإدارة العامة للتعليم بمنطقة الباحة</p>
+        <h1 class="school-name">مدرسة متوسطة رضوى بنت كعب الرومي</h1>
+        
+        <h2 class="program-title">برنامج «خصوصيتي أمان»</h2>
+        <div class="slogan">برنامج توعوي لحماية الطالبة من مخاطر وسائل التواصل الاجتماعي</div>
+        
+        <p class="author">إعداد مديرة المدرسة: أ. فاطمة مسفر الغامدي</p>
+    </header>
+
+    <main>
+        <section id="goals">
+            <h3><span class="icon">🎯</span>الهدف العام</h3>
+            <p>رفع وعي الطالبات بأهمية الخصوصية الرقمية، وتمكينهن من الاستخدام الآمن لوسائل التواصل الاجتماعي، والوقاية من الابتزاز الإلكتروني والاستغلال.</p>
+            
+            <h3><span class="icon">🎯</span>الأهداف التفصيلية</h3>
+            <p>بنهاية البرنامج تكون الطالبة قادرة على:</p>
+            <ol class="numbered-list">
+                <li>التمييز بين الاستخدام الآمن وغير الآمن لوسائل التواصل.</li>
+                <li>معرفة معنى الخصوصية الرقمية ولماذا هي حق لها.</li>
+                <li>إدراك خطورة مشاركة الحساب أو كلمة المرور مع أي شخص.</li>
+                <li>التعرف على أساليب الابتزاز الإلكتروني الشائعة.</li>
+                <li>التصرف الصحيح عند التعرض لمحاولة استدراج أو ابتزاز.</li>
+                <li style="font-weight: bold; color: var(--warning-color);">معرفة أن: ❌ لا يحق لأي معلمة أو شخص طلب حساب الطالبة أو الدخول عليه.</li>
+            </ol>
+        </section>
+
+        <section id="info">
+            <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <div style="flex: 1;">
+                    <h3><span class="icon">👩‍🎓</span>الفئة المستهدفة</h3>
+                    <ul>
+                        <li>طالبات المرحلة المتوسطة (مناسب جدًا).</li>
+                        <li>ويمكن تكييفه للابتدائية العليا أو الثانوية.</li>
+                    </ul>
+                </div>
+                <div style="flex: 1;">
+                    <h3><span class="icon">⏱️</span>مدة البرنامج</h3>
+                    <ul>
+                        <li>حصة واحدة (45–60 دقيقة).</li>
+                        <li>أو لكل صف دراسي (أي معدل 6 حصص).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="modules">
+            <h2>🧩 محاور البرنامج</h2>
+            
+            <article id="module-1">
+                <h3>1️⃣ عالم التواصل الاجتماعي (تمهيد)</h3>
+                <ul>
+                    <li>ما هي وسائل التواصل؟ (سناب – واتس – إنستغرام).</li>
+                    <li>كيف نستخدمها يوميًا؟</li>
+                    <li>الفرق بين حساب خاص وحساب عام.</li>
+                </ul>
+                <div class="box activity-box">
+                    <strong>🗣️ نشاط (سؤال مفتوح):</strong>
+                    <p>هل كل من يكلّمنا على السوشيال ميديا شخص آمن؟ ولماذا؟</p>
+                </div>
+            </article>
+            
+            <article id="module-2">
+                <h3>2️⃣ الخصوصية الرقمية (المحور الأساسي)</h3>
+                <p>ما معنى الخصوصية؟ هي حقك في الاحتفاظ بمعلوماتك بعيداً عن الآخرين.</p>
+                <p><strong>أمثلة على معلومات خاصة جدًا (من يحق له الاطلاع عليها؟ 👉 أنا فقط):</strong></p>
+                <ul>
+                    <li>كلمة المرور.</li>
+                    <li>الصور الشخصية.</li>
+                    <li>المحادثات.</li>
+                    <li>رقم الجوال.</li>
+                </ul>
+                <div class="box warning-box red-flag">
+                    ⚠️ رسالة واضحة للطالبة:<br>
+                    🔴 أي شخص يطلب حسابك أو كلمة المرور (حتى لو قال إنه معلمة أو إدارية) فهو تصرف خاطئ وغير نظامي.
+                </div>
+            </article>
+
+            <article id="module-3">
+                <h3>3️⃣ الابتزاز الإلكتروني (بأسلوب تربوي)</h3>
+                <ul>
+                    <li>ما هو الابتزاز؟</li>
+                    <li>كيف يبدأ؟ (طلب حساب، طلب صورة، تهديد بنشر شيء).</li>
+                    <li>لماذا السكوت يزيد المشكلة؟</li>
+                </ul>
+                <div class="box story-box">
+                    <strong>📌 مثال قصصي مبسّط:</strong>
+                    <p>طالبة أعطت حسابها لشخص وثقت به، ثم بدأ يهددها بنشر محادثات…</p>
+                    <p>❓ ما الخطأ؟<br>❓ ما التصرف الصحيح؟</p>
+                </div>
+            </article>
+
+            <article id="module-4">
+                <h3>4️⃣ كيف أحمي نفسي؟ (قواعد ذهبية)</h3>
+                <ul class="check-list">
+                    <li>لا أعطي حسابي أو كلمة المرور لأي أحد.</li>
+                    <li>أفعل إعدادات الخصوصية.</li>
+                    <li>لا أقبل طلبات من مجهولين.</li>
+                    <li>لا أرسل صور أو معلومات شخصية.</li>
+                    <li>أبلّغ فورًا (ولا أخاف).</li>
+                </ul>
+            </article>
+            
+            <article id="module-5">
+                <h3>5️⃣ عند حدوث مشكلة ماذا أفعل؟</h3>
+                <p>خطوات واضحة:</p>
+                <ol class="numbered-list">
+                    <li>لا أرد على المبتز.</li>
+                    <li>لا أرسل أي شيء.</li>
+                    <li>أحفظ الأدلة (سكرين شوت).</li>
+                    <li>أبلّغ: (المرشدة الطلابية، إدارة المدرسة، ولي الأمر).</li>
+                </ol>
+            </article>
+        </section>
+
+        <section id="suggested-activities">
+            <h3>🧠 أنشطة مقترحة (مطلوب التجاوب معنا)</h3>
+            <ul class="check-list">
+                <li>صح أو خطأ ✔️.</li>
+                <li>تمثيل موقف (Role Play) ✔️.</li>
+                <li>تعهد منكِ بحماية خصوصيتك ✔️.</li>
+                <li>تصميم ملصق «حسابي مسؤوليتي» تقدميه ✔️.</li>
+            </ul>
+        </section>
+
+        <div class="important-message">
+            📜 كرامتك وخصوصيتك خط أحمر<br>
+            لا يحق لأي احد تجاوزها
+        </div>
+
+        <section id="school-notes">
+            <h3>💡 ملاحظات للمدرسة</h3>
+            <div class="box warning-box">
+                <ul>
+                    <li>التأكيد أن: لا يوجد أي نشاط تعليمي يتطلب حسابات الطالبات الشخصية.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="visuals">
+            <h3>🖼️ ملصقات ورسائل بصرية</h3>
+            <div class="poster-container">
+                <div class="poster blue">
+                    <h4>🔒 خصوصيتي خط أحمر</h4>
+                    <ul style="text-align: right; display: inline-block;">
+                        <li>حسابي… ملكي</li>
+                        <li>كلمة المرور… سر</li>
+                        <li>صوري… أمانة</li>
+                    </ul>
+                    <div class="box warning-box" style="text-align: right;">
+                        ❌ لا أعطي حسابي أو كلمة المرور لأي شخص<br>
+                        ❌ حتى لو قال إنه معلّمة أو مسؤولة
+                    </div>
+                    <div class="poster-footer">الأمان الرقمي يبدأ بقرارك</div>
+                </div>
+                
+                <div class="poster red" style="display: flex; align-items: center; justify-content: center;">
+                    <h4>🚫 ملصق (2):<br>لا تشاركين حسابك</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="survey">
+            <h3>📊 أسئلة (نهاية البرنامج - قياس الأثر)</h3>
+            <div class="survey-item">
+                <div class="checkbox-placeholder"></div>
+                <div>
+                    <strong>هل تعلمين أن إعطاء الحساب خطأ؟</strong>
+                    <br><small>برري اجابتك: ...................................................</small>
+                </div>
+            </div>
+            <div class="survey-item">
+                <div class="checkbox-placeholder"></div>
+                <div>
+                    <strong>هل تعرفين لمن تبلّغين في حال حدوث مشكلة؟</strong>
+                </div>
+            </div>
+            <div class="survey-item">
+                <div class="checkbox-placeholder"></div>
+                <div>
+                    <strong>هل تشعرين بالأمان الآن في استخدام السوشيال ميديا؟</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center; margin-top: 40px; color: var(--secondary-color); font-size: 0.9em;">
+        <p>جميع الحقوق محفوظة لمدرسة متوسطة رضوى بنت كعب الرومي - تعليم الباحة</p>
+    </footer>
+</div>
+
+</body>
+</html>
